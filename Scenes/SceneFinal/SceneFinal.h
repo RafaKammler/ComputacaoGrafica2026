@@ -1,0 +1,73 @@
+#pragma once
+#include "Engine/CSceneBase.h"
+#include "Engine/CCamera.h"
+#include "Engine/CGridAxis.h"
+#include "Engine/CShader.h"
+#include "Engine/CTextures.h"
+#include "Engine/CTimer.h"
+#include "Engine/CText.h"
+#include "Engine/CPrimitives.h"
+#include "Engine/CAsset.h"
+#include "Engine/CSkybox.h"
+#include <vector>
+
+class SceneFinal : public CSceneBase
+{
+public:
+    SceneFinal();
+    ~SceneFinal();
+
+    virtual void DrawScene(float deltaTime);
+    virtual void ProcessSceneInput(GLFWwindow* window, float deltaTime);
+    void ShowGUI();
+
+private:
+    struct TreeInstance {
+        glm::vec3 pos;
+        float rotY;
+        float scale;
+        int modelIndex;
+    };
+
+    CCamera* pCamera;
+    CGridAxis* pGridAxis;
+    CShader* pShader;
+    CTextures* pTextures;
+    CTimer* pTimer;
+    CText* pText;
+    CSkybox* pSkybox;
+
+    CAsset* pCampfire;
+    CAsset* pCampfireLogs;
+    CAsset* pHelmetBody;
+    CAsset* pHelmetVisor;
+    CAsset* pLanternBody;
+    CAsset* pLanternGlass;
+    CAsset* pRocket;
+
+    std::vector<CAsset*> pineTrees;
+    std::vector<TreeInstance> treeInstances;
+
+    CPrimitives pGround;
+    CPrimitives pFireCore;
+
+    bool bActiveGUI;
+
+    glm::vec3 firePos;
+    glm::vec3 fireColor;
+    float ambientStrenght;
+
+    bool spotLightEnable;
+    glm::vec3 spotLightPos;
+    glm::vec3 spotLightDir;
+
+    float glassAlpha;
+    float refractionIndex;
+
+    float FogDensity;
+    float FogStart;
+    float FogEnd;
+    glm::vec4 FogColor;
+    int FogMode;
+    bool FogEnable;
+};
