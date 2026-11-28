@@ -292,6 +292,12 @@
     <None Include="Scenes\SceneFinal\MaskTexture.vert">
       <Filter>Scenes\SceneFinal</Filter>
     </None>
+    <None Include="Scenes\SceneFinal\Particles.frag">
+      <Filter>Scenes\SceneFinal</Filter>
+    </None>
+    <None Include="Scenes\SceneFinal\Particles.vert">
+      <Filter>Scenes\SceneFinal</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">

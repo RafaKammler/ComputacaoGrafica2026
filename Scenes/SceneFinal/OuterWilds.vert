@@ -10,6 +10,8 @@ out vec3 Normal;
 out vec3 FragPos;
 out mat3 TBN;
 
+uniform float uTime = 0.0;
+uniform bool IsFlame = false;
 uniform mat4 model;
 uniform mat4 view;
 uniform mat4 projection;
@@ -18,6 +20,14 @@ void main()
 {
     TexCoord = texCoord;
     FragPos = vec3(model * vec4(position, 1.0));
+
+    if (IsFlame)
+    {
+        float factor = smoothstep(0.25, 0.90, FragPos.y);
+        FragPos.x += sin(uTime * 10.0 + FragPos.y * 5.0) * 0.08 * factor;
+        FragPos.z += cos(uTime * 8.0 + FragPos.y * 5.0) * 0.08 * factor;
+        FragPos.y += sin(uTime * 14.0) * 0.06 * factor;
+    }
 
     mat3 normalMatrix = mat3(transpose(inverse(model)));
     Normal = normalize(normalMatrix * normal);

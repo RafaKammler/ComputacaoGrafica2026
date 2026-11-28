@@ -29,6 +29,21 @@ private:
         int modelIndex;
     };
 
+    struct FireParticle {
+        glm::vec3 pos;
+        glm::vec3 vel;
+        float life;
+        float maxLife;
+    };
+
+    std::vector<FireParticle> particles;
+    unsigned int particleVAO = 0;
+    unsigned int particleVBO = 0;
+
+    void InitParticles();
+    void RespawnParticle(FireParticle& p, bool randomStartLife = false);
+    void UpdateAndDrawParticles(float deltaTime, const glm::mat4& view, const glm::mat4& projection);
+
     CCamera* pCamera;
     CGridAxis* pGridAxis;
     CShader* pShader;
@@ -44,6 +59,7 @@ private:
     CAsset* pLanternBody;
     CAsset* pLanternGlass;
     CAsset* pRocket;
+    bool audioMuted = false;
 
     std::vector<CAsset*> pineTrees;
     std::vector<TreeInstance> treeInstances;

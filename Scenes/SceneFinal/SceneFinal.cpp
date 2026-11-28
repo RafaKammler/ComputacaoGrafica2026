@@ -1,5 +1,9 @@
 ﻿#include "SceneFinal.h"
 #include <random>
+#define NOMINMAX
+#include <windows.h>
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
 
 SceneFinal::SceneFinal()
 {
@@ -21,6 +25,7 @@ SceneFinal::SceneFinal()
     pShader->LoadShader("LightMapping", "Scenes/Scene5/LightMapping.vert", "Scenes/SceneFinal/LightMapping.frag");
     pShader->LoadShader("OuterWilds", "Scenes/SceneFinal/OuterWilds.vert", "Scenes/SceneFinal/OuterWilds.frag");
     pShader->LoadShader("EnvMap", "Scenes/SceneFinal/EnvMap.vert", "Scenes/SceneFinal/EnvMap.frag");
+    pShader->LoadShader("Particles", "Scenes/SceneFinal/Particles.vert", "Scenes/SceneFinal/Particles.frag");
 
     pGridAxis = new CGridAxis(50.0f);
 
@@ -120,6 +125,11 @@ SceneFinal::SceneFinal()
     FogColor = glm::vec4(0.04f, 0.06f, 0.12f, 1.0f);
     FogMode = 1;
     FogEnable = true;
+
+    mciSendStringA("open \"Scenes/SceneFinal/campfire.mp3\" type mpegvideo alias campfire", NULL, 0, NULL);
+    mciSendStringA("play campfire repeat", NULL, 0, NULL);
+
+    InitParticles();
 }
 
 SceneFinal::~SceneFinal()
@@ -145,6 +155,12 @@ SceneFinal::~SceneFinal()
     delete pTimer;
     delete pText;
     delete pRocket;
+
+    if (particleVBO) glDeleteBuffers(1, &particleVBO);
+    if (particleVAO) glDeleteVertexArrays(1, &particleVAO);
+
+    mciSendStringA("stop campfire", NULL, 0, NULL);
+    mciSendStringA("close campfire", NULL, 0, NULL);
 }
 
 void SceneFinal::DrawScene(float deltaTime)
@@ -235,14 +251,20 @@ void SceneFinal::DrawScene(float deltaTime)
     pShader->SetInt("NormalMap", 1);
     pShader->SetBool("UseNormalMap", true);
 
+    pShader->SetFloat("uTime", time);
+
     if (pCampfire != nullptr)
     {
         pShader->SetBool("IsEmissive", true);
+        pShader->SetBool("IsFlame", true);
         pShader->SetBool("UseTexture", true);
         pShader->SetBool("UseNormalMap", false);
         pShader->SetMat4("model", campfireModel);
         pCampfire->Draw(pShader->GetProgram("OuterWilds"));
     }
+
+    pShader->SetBool("IsEmissive", false);
+    pShader->SetBool("IsFlame", false);
 
     pShader->SetBool("IsEmissive", false);
 
@@ -281,8 +303,11 @@ void SceneFinal::DrawScene(float deltaTime)
 
         for (const auto& t : treeInstances)
         {
+            float windAngle = sin(time * 1.5f + t.pos.x * 0.3f + t.pos.z * 0.3f) * 1.8f;
+
             glm::mat4 treeModel = glm::translate(glm::mat4(1.0f), t.pos);
             treeModel = glm::rotate(treeModel, glm::radians(t.rotY), glm::vec3(0.0f, 1.0f, 0.0f));
+            treeModel = glm::rotate(treeModel, glm::radians(windAngle), glm::vec3(0.0f, 0.0f, 1.0f));
             treeModel = glm::scale(treeModel, glm::vec3(t.scale));
 
             pShader->SetMat4("model", treeModel);
@@ -345,6 +370,8 @@ void SceneFinal::DrawScene(float deltaTime)
         glDisable(GL_BLEND);
     }
 
+    UpdateAndDrawParticles(deltaTime, view, projection);
+    
     glDisable(GL_DEPTH_TEST);
     glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     projection = glm::ortho(0.0f, static_cast<float>(SCR_WIDTH), 0.0f, static_cast<float>(SCR_HEIGHT));
@@ -414,5 +441,96 @@ void SceneFinal::ShowGUI()
     ImGui::SliderFloat("Fog Density", &FogDensity, 0.001f, 0.1f, "%.3f");
     ImGui::SliderFloat("Fog Start", &FogStart, 0.0f, 30.0f, "%.1f");
     ImGui::SliderFloat("Fog End", &FogEnd, 10.0f, 150.0f, "%.1f");
+    if (ImGui::Checkbox("Mutar Audio", &audioMuted))
+    {
+        if (audioMuted)
+            mciSendStringA("pause campfire", NULL, 0, NULL);
+        else
+            mciSendStringA("resume campfire", NULL, 0, NULL);
+    }
     ImGui::End();
+}
+
+void SceneFinal::RespawnParticle(FireParticle& p, bool randomStartLife)
+{
+    static std::mt19937 rng(1337);
+    std::uniform_real_distribution<float> distOffset(-0.28f, 0.28f);
+    std::uniform_real_distribution<float> distVelXZ(-0.25f, 0.25f);
+    std::uniform_real_distribution<float> distVelY(0.8f, 1.9f);
+    std::uniform_real_distribution<float> distLife(1.2f, 2.8f);
+
+    p.pos = glm::vec3(firePos.x + distOffset(rng), firePos.y - 0.15f, firePos.z + distOffset(rng));
+    p.vel = glm::vec3(distVelXZ(rng), distVelY(rng), distVelXZ(rng));
+    p.maxLife = distLife(rng);
+    p.life = randomStartLife ? distLife(rng) * 0.5f : p.maxLife;
+}
+
+void SceneFinal::InitParticles()
+{
+    const int particleCount = 75;
+    particles.resize(particleCount);
+    for (auto& p : particles)
+        RespawnParticle(p, true);
+
+    glGenVertexArrays(1, &particleVAO);
+    glGenBuffers(1, &particleVBO);
+
+    glBindVertexArray(particleVAO);
+    glBindBuffer(GL_ARRAY_BUFFER, particleVBO);
+    glBufferData(GL_ARRAY_BUFFER, particleCount * sizeof(float) * 4, nullptr, GL_DYNAMIC_DRAW);
+
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 4, (void*)0);
+
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, sizeof(float) * 4, (void*)(sizeof(float) * 3));
+
+    glBindVertexArray(0);
+}
+
+void SceneFinal::UpdateAndDrawParticles(float deltaTime, const glm::mat4& view, const glm::mat4& projection)
+{
+    float time = static_cast<float>(glfwGetTime());
+    std::vector<float> gpuData;
+    gpuData.reserve(particles.size() * 4);
+
+    for (size_t i = 0; i < particles.size(); ++i)
+    {
+        auto& p = particles[i];
+        p.life -= deltaTime;
+
+        if (p.life <= 0.0f)
+            RespawnParticle(p, false);
+
+        p.pos.x += (p.vel.x + sin(time * 2.5f + static_cast<float>(i)) * 0.15f) * deltaTime;
+        p.pos.y += p.vel.y * deltaTime;
+        p.pos.z += (p.vel.z + cos(time * 2.0f + static_cast<float>(i)) * 0.15f) * deltaTime;
+
+        float lifeRatio = glm::clamp(p.life / p.maxLife, 0.0f, 1.0f);
+        gpuData.push_back(p.pos.x);
+        gpuData.push_back(p.pos.y);
+        gpuData.push_back(p.pos.z);
+        gpuData.push_back(lifeRatio);
+    }
+
+    glBindBuffer(GL_ARRAY_BUFFER, particleVBO);
+    glBufferSubData(GL_ARRAY_BUFFER, 0, gpuData.size() * sizeof(float), gpuData.data());
+
+    glEnable(GL_PROGRAM_POINT_SIZE);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+    glDepthMask(GL_FALSE);
+
+    pShader->Use("Particles");
+    pShader->SetMat4("projection", projection);
+    pShader->SetMat4("view", view);
+
+    glBindVertexArray(particleVAO);
+    glDrawArrays(GL_POINTS, 0, static_cast<GLsizei>(particles.size()));
+    glBindVertexArray(0);
+
+    glDepthMask(GL_TRUE);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDisable(GL_BLEND);
+    glDisable(GL_PROGRAM_POINT_SIZE);
 }

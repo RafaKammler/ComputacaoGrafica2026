@@ -112,6 +112,8 @@
     <None Include="Scenes\SceneFinal\MaskTexture.vert" />
     <None Include="Scenes\SceneFinal\OuterWilds.frag" />
     <None Include="Scenes\SceneFinal\OuterWilds.vert" />
+    <None Include="Scenes\SceneFinal\Particles.frag" />
+    <None Include="Scenes\SceneFinal\Particles.vert" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
