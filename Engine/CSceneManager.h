@@ -2,9 +2,13 @@
 #include "CSceneBase.h"
 #include "Scenes/Scene0/Scene0.h"
 #include "Scenes/Scene1/Scene1.h"
+#include "Scenes/Scene2/Scene2.h"
+#include "Scenes/Scene3/Scene3.h"
+#include "Scenes/Scene4/Scene4.h"
 #include "Scenes/Scene5/Scene5.h"
 #include "Scenes/Scene6/Scene6.h"
 #include "Scenes/Scene7/Scene7.h"
+#include "Scenes/Scene8/Scene8.h"
 #include "Scenes/SceneFinal/SceneFinal.h"
 
 class CSceneManager : public CSceneBase

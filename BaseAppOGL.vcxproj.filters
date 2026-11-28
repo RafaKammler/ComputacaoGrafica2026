@@ -76,6 +76,18 @@
     <ClCompile Include="Scenes\SceneFinal\SceneFinal.cpp">
       <Filter>Scenes\SceneFinal</Filter>
     </ClCompile>
+    <ClCompile Include="Scenes\Scene4\Scene4.cpp">
+      <Filter>Scenes\Scene4</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\Scene2\Scene2.cpp">
+      <Filter>Scenes\Scene2</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\Scene3\Scene3.cpp">
+      <Filter>Scenes\Scene3</Filter>
+    </ClCompile>
+    <ClCompile Include="Scenes\Scene8\Scene8.cpp">
+      <Filter>Scenes\Scene8</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\CCamera.h">
@@ -170,6 +182,18 @@
     </ClInclude>
     <ClInclude Include="Scenes\SceneFinal\SceneFinal.h">
       <Filter>Scenes\SceneFinal</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\Scene4\Scene4.h">
+      <Filter>Scenes\Scene4</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\Scene2\Scene2.h">
+      <Filter>Scenes\Scene2</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\Scene3\Scene3.h">
+      <Filter>Scenes\Scene3</Filter>
+    </ClInclude>
+    <ClInclude Include="Scenes\Scene8\Scene8.h">
+      <Filter>Scenes\Scene8</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -298,6 +322,18 @@
     <None Include="Scenes\SceneFinal\Particles.vert">
       <Filter>Scenes\SceneFinal</Filter>
     </None>
+    <None Include="Scenes\Scene4\Primitives.frag">
+      <Filter>Scenes\Scene4</Filter>
+    </None>
+    <None Include="Scenes\Scene4\Primitives.vert">
+      <Filter>Scenes\Scene4</Filter>
+    </None>
+    <None Include="Scenes\Scene3\Primitives.frag">
+      <Filter>Scenes\Scene3</Filter>
+    </None>
+    <None Include="Scenes\Scene3\Primitives.vert">
+      <Filter>Scenes\Scene3</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -332,6 +368,18 @@
     </Filter>
     <Filter Include="Scenes\SceneFinal">
       <UniqueIdentifier>{b2810db9-26eb-4c2b-a71b-5126138d0f19}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scenes\Scene2">
+      <UniqueIdentifier>{adf5d13e-e191-48f7-b4fa-ce311957ca89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scenes\Scene3">
+      <UniqueIdentifier>{41ee0687-8205-48a8-b432-cec6501bad8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scenes\Scene4">
+      <UniqueIdentifier>{afdcbddb-49d0-4699-8a8b-c06fb1eec5b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scenes\Scene8">
+      <UniqueIdentifier>{890c93ac-686c-4aa9-a1c3-a5cba2ae0b26}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

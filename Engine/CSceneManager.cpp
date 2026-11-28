@@ -117,6 +117,18 @@ void CSceneManager::ChangeScene(unsigned int _uiCurrentScene)
 		this->Scene = new Scene1();
 		break;
 
+	case 2:
+		this->Scene = new Scene2();
+		break;
+
+	case 3:
+		this->Scene = new Scene3();
+		break;
+
+	case 4:
+		this->Scene = new Scene4();
+		break;
+
 	case 5:
 		this->Scene = new Scene5();
 		break;
@@ -130,6 +142,10 @@ void CSceneManager::ChangeScene(unsigned int _uiCurrentScene)
 		break;
 
 	case 8:
+		this->Scene = new Scene8();
+		break;
+
+	case 9:
 		this->Scene = new SceneFinal();
 		break;
 

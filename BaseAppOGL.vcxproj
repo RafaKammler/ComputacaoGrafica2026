@@ -38,9 +38,13 @@
     <ClInclude Include="Engine\stb_image.h" />
     <ClInclude Include="Scenes\Scene0\Scene0.h" />
     <ClInclude Include="Scenes\Scene1\Scene1.h" />
+    <ClInclude Include="Scenes\Scene2\Scene2.h" />
+    <ClInclude Include="Scenes\Scene3\Scene3.h" />
+    <ClInclude Include="Scenes\Scene4\Scene4.h" />
     <ClInclude Include="Scenes\Scene5\Scene5.h" />
     <ClInclude Include="Scenes\Scene6\Scene6.h" />
     <ClInclude Include="Scenes\Scene7\Scene7.h" />
+    <ClInclude Include="Scenes\Scene8\Scene8.h" />
     <ClInclude Include="Scenes\SceneFinal\SceneFinal.h" />
   </ItemGroup>
   <ItemGroup>
@@ -65,9 +69,13 @@
     <ClCompile Include="Engine\CSceneManager.cpp" />
     <ClCompile Include="Scenes\Scene0\Scene0.cpp" />
     <ClCompile Include="Scenes\Scene1\Scene1.cpp" />
+    <ClCompile Include="Scenes\Scene2\Scene2.cpp" />
+    <ClCompile Include="Scenes\Scene3\Scene3.cpp" />
+    <ClCompile Include="Scenes\Scene4\Scene4.cpp" />
     <ClCompile Include="Scenes\Scene5\Scene5.cpp" />
     <ClCompile Include="Scenes\Scene6\Scene6.cpp" />
     <ClCompile Include="Scenes\Scene7\Scene7.cpp" />
+    <ClCompile Include="Scenes\Scene8\Scene8.cpp" />
     <ClCompile Include="Scenes\SceneFinal\SceneFinal.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -95,6 +103,10 @@
     <None Include="Scenes\Scene0\Textured.vert" />
     <None Include="Scenes\Scene1\Primitives.frag" />
     <None Include="Scenes\Scene1\Primitives.vert" />
+    <None Include="Scenes\Scene3\Primitives.frag" />
+    <None Include="Scenes\Scene3\Primitives.vert" />
+    <None Include="Scenes\Scene4\Primitives.frag" />
+    <None Include="Scenes\Scene4\Primitives.vert" />
     <None Include="Scenes\Scene5\LightMapping.frag" />
     <None Include="Scenes\Scene5\LightMapping.vert" />
     <None Include="Scenes\Scene5\MaskTexture.frag" />
