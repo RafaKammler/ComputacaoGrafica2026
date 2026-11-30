@@ -36,6 +36,7 @@ private:
         float maxLife;
     };
 
+    static constexpr int MAX_PARTICLES = 150;
     std::vector<FireParticle> particles;
     unsigned int particleVAO = 0;
     unsigned int particleVBO = 0;
@@ -43,6 +44,7 @@ private:
     void InitParticles();
     void RespawnParticle(FireParticle& p, bool randomStartLife = false);
     void UpdateAndDrawParticles(float deltaTime, const glm::mat4& view, const glm::mat4& projection);
+    void ResetSettings();
 
     CCamera* pCamera;
     CGridAxis* pGridAxis;
@@ -59,7 +61,6 @@ private:
     CAsset* pLanternBody;
     CAsset* pLanternGlass;
     CAsset* pRocket;
-    bool audioMuted = false;
 
     std::vector<CAsset*> pineTrees;
     std::vector<TreeInstance> treeInstances;
@@ -69,21 +70,60 @@ private:
 
     bool bActiveGUI;
 
+    // [REQ - ILUMINAÇÃO] Point Light (fogueira) e ambiente
+    bool pointLightEnable;
     glm::vec3 firePos;
     glm::vec3 fireColor;
+    float fireIntensity;
+    bool fireFlickerEnable;
+    float fireFlickerSpeed;
     float ambientStrenght;
 
+    // [REQ - ILUMINAÇÃO] Spot Light (lanterna)
     bool spotLightEnable;
     glm::vec3 spotLightPos;
     glm::vec3 spotLightDir;
+    glm::vec3 spotLightColor;
+    float spotCutOffDeg;
+    float spotOuterCutOffDeg;
 
+    // [REQ - NORMAL MAP, LIGHTMAP, ENVMAP E BLENDING]
+    bool normalMapEnable;
+    int visorEnvMode;
+    int lanternEnvMode;
+    bool glassBlendEnable;
     float glassAlpha;
     float refractionIndex;
+    float rocketLightMapTime;
 
+    // [REQ - NEBLINA (FOG)]
     float FogDensity;
     float FogStart;
     float FogEnd;
     glm::vec4 FogColor;
     int FogMode;
     bool FogEnable;
+
+    // [ADICIONAL - ANIMAÇÕES]
+    bool flameAnimEnable;
+    bool windEnable;
+    float windSpeed;
+    float windStrength;
+
+    // [ADICIONAL - PARTÍCULAS]
+    bool particlesEnable;
+    int activeParticleCount;
+    float particleSpeedScale;
+    float particleTurbulence;
+
+    // [ADICIONAL - SOM]
+    bool audioMuted;
+    int audioVolume;
+
+    // Controles de visualização / debug
+    bool wireframeMode;
+    bool showSkybox;
+    bool showGround;
+    bool showTrees;
+    bool showHUD;
 };
